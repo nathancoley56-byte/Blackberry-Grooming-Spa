@@ -1,6 +1,36 @@
 {
   "items": [
     {
+      "title": "Nails, Teeth, Eyes, and Ears",
+      "badge": "",
+      "description": "Quick hygiene session. Approx. 30 mins.",
+      "base_price": 25,
+      "price_note": "/ session",
+      "icon_class": "fa-solid fa-paw",
+      "features": [
+        "Nail Trimming",
+        "Teeth Cleaning",
+        "Trim around eyes",
+        "Ear Cleaning"
+      ],
+      "acuity_id": "100376320"
+    },
+    {
+      "title": "The Little Luxuries Package",
+      "badge": "",
+      "description": "A pampering package. Approx. 2 hrs 20 mins. Additional charges may apply depending on your dog's size.",
+      "base_price": 55,
+      "price_note": "/ starting rate",
+      "icon_class": "fa-solid fa-gem",
+      "features": [
+        "Bath & Blowdrying",
+        "Nail Trim",
+        "Ear Cleaning",
+        "Teeth Brushing"
+      ],
+      "acuity_id": "100376449"
+    },
+    {
       "title": "Small Dog Full Groom",
       "badge": "",
       "description": "Full groom for dogs 1 - 25 lbs. Approx. 2 hrs.",
@@ -67,36 +97,6 @@
         "Teeth Brushing"
       ],
       "acuity_id": "100376181"
-    },
-    {
-      "title": "The Little Luxuries Package",
-      "badge": "",
-      "description": "A pampering package. Approx. 2 hrs 20 mins. Additional charges may apply depending on your dog's size.",
-      "base_price": 55,
-      "price_note": "/ starting rate",
-      "icon_class": "fa-solid fa-gem",
-      "features": [
-        "Bath & Blowdrying",
-        "Nail Trim",
-        "Ear Cleaning",
-        "Teeth Brushing"
-      ],
-      "acuity_id": "100376449"
-    },
-    {
-      "title": "Nails, Teeth, Eyes, and Ears",
-      "badge": "",
-      "description": "Quick hygiene session. Approx. 30 mins.",
-      "base_price": 25,
-      "price_note": "/ session",
-      "icon_class": "fa-solid fa-paw",
-      "features": [
-        "Nail Trimming",
-        "Teeth Cleaning",
-        "Trim around eyes",
-        "Ear Cleaning"
-      ],
-      "acuity_id": "100376320"
     }
   ]
 }
