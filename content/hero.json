@@ -50,15 +50,15 @@
     "icon": "fa-solid fa-heart",
     "icon_color": "#E76F51",
     "icon_bg_color": "#F5E2B8",
-    "label": "Handling Style",
-    "text": "1-on-1 Gentle Touch"
+    "label": "Individual Attention",
+    "text": "Your Dog Comes First"
   },
   "card_2": {
     "show": true,
     "icon": "fa-solid fa-shield-dog",
     "icon_color": "#4C684C",
     "icon_bg_color": "#DDE6DD",
-    "label": "Safety First",
-    "text": "Sanitized Suites"
+    "label": "Quality Over Quantity",
+    "text": "Never Rushed"
   }
 }
