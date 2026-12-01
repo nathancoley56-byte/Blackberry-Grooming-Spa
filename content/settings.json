@@ -1,7 +1,7 @@
 {
   "site_name": "BlackBerry Luxury Grooming",
-  "heading_color": "#4B5320",
   "brand_color": "#812765",
+  "heading_color": "#4B5320",
   "acuity_booking_url": "https://app.acuityscheduling.com/schedule.php?owner=40840292",
   "header": {
     "logo_image": "/assets/images/uploads/blackberry-luxury-grooming-logo.jpeg",
@@ -19,11 +19,11 @@
         "link": "#estimator"
       },
       {
-        "label": "Pups Gallery",
+        "label": "Dog Grooming Gallery",
         "link": "#gallery"
       },
       {
-        "label": "About Us",
+        "label": "About Me",
         "link": "#about"
       },
       {
