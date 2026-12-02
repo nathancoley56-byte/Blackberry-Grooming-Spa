@@ -191,6 +191,7 @@ collections:
         label: "Grooming Packages"
         name: "services_list"
         fields:
+          - { label: "Show Grooming Packages", name: "enabled", widget: "boolean", default: true, hint: "Turn off to hide the packages section and links to it. Your package details will be kept." }
           - label: "Packages"
             name: "items"
             widget: "list"
@@ -219,6 +220,7 @@ collections:
         label: "Pricing Calculator Rules"
         name: "calculator_rules"
         fields:
+          - { label: "Show Price Estimator", name: "enabled", widget: "boolean", default: true, hint: "Turn off to show the Acuity scheduling page instead. Set the general scheduling URL in Global Site Settings." }
           # Section text & colors
           - label: "Section Text & Colors"
             name: "display"

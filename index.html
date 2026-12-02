@@ -212,6 +212,7 @@
 
     <!-- INTERACTIVE ESTIMATOR WIDGET -->
     <section id="estimator" class="py-16 bg-white border-y border-cream-200">
+        <div id="estimator-content">
         <div class="site-container site-container-fluid">
             <div class="text-center space-y-3 mb-10">
                 <span id="est-eyebrow" class="text-sage-600 font-semibold text-xs tracking-wider uppercase">Instant Quote Tool</span>
@@ -335,6 +336,19 @@
                     </div>
 
                 </div>
+            </div>
+        </div>
+        </div>
+        <div id="inline-booking-section" class="site-container" hidden>
+            <div class="text-center space-y-3 mb-10">
+                <span class="text-sage-600 font-semibold text-xs tracking-wider uppercase">Online Booking</span>
+                <h2 class="site-heading text-3xl font-bold text-warmbrown-800">Book an Appointment</h2>
+                <p class="text-stone-600 text-sm max-w-xl mx-auto">Choose a service and select an available appointment time.</p>
+            </div>
+            <div id="inline-booking-notice" class="rounded-2xl bg-cream-100 p-6 text-center text-sm text-stone-700" role="status"></div>
+            <div id="inline-booking-panel" hidden>
+                <iframe id="inline-booking-scheduler" class="inline-booking-scheduler" title="Acuity online appointment scheduler" loading="lazy"></iframe>
+                <a id="inline-booking-link" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sage-700 underline" target="_blank" rel="noopener noreferrer">Open the booking page in a new tab <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
         </div>
     </section>
@@ -746,6 +760,41 @@
         // Acuity booking modal
         let acuityBaseUrl = '';
 
+        function renderInlineBooking() {
+            const enabled = !cmsData.estimator || cmsData.estimator.enabled !== false;
+            const section = document.getElementById('inline-booking-section');
+            const estimator = document.getElementById('estimator-content');
+            const panel = document.getElementById('inline-booking-panel');
+            const notice = document.getElementById('inline-booking-notice');
+            const iframe = document.getElementById('inline-booking-scheduler');
+            estimator.hidden = !enabled;
+            section.hidden = enabled;
+            if (enabled) {
+                iframe.removeAttribute('src');
+                return;
+            }
+
+            panel.hidden = !acuityBaseUrl;
+            notice.hidden = Boolean(acuityBaseUrl);
+            if (!acuityBaseUrl) {
+                iframe.removeAttribute('src');
+                notice.textContent = document.getElementById('acuity-setup-notice').textContent;
+                return;
+            }
+
+            if (iframe.getAttribute('src') !== acuityBaseUrl) iframe.src = acuityBaseUrl;
+            document.getElementById('inline-booking-link').href = acuityBaseUrl;
+        }
+
+        function updateEstimatorLinks() {
+            const enabled = !cmsData.estimator || cmsData.estimator.enabled !== false;
+            document.querySelectorAll('#desktop-nav a, #mobile-nav-links a, #hero-secondary-btn').forEach(link => {
+                if (link.getAttribute('href') !== '#estimator') return;
+                if (link.dataset.estimatorLabel === undefined) link.dataset.estimatorLabel = link.textContent;
+                link.textContent = enabled ? link.dataset.estimatorLabel : 'Book an Appointment';
+            });
+        }
+
         function openBookingModal(appointmentTypeId) {
             const iframe = document.getElementById('acuity-scheduler');
             const link = document.getElementById('acuity-open-link');
@@ -793,15 +842,18 @@
                     ? 'The booking page URL in site settings is not a valid Acuity public URL. Please update it in the site settings.'
                     : 'Online booking is being set up. Please call us using the phone number above to schedule.';
                 notice.classList.remove('hidden');
+                renderInlineBooking();
                 return;
             }
 
             notice.classList.add('hidden');
+            const previousUrl = acuityBaseUrl;
             acuityBaseUrl = bookingUrl;
-            if (iframe.getAttribute('src') === null) iframe.src = bookingUrl;
+            if (iframe.getAttribute('src') === null || previousUrl !== bookingUrl) iframe.src = bookingUrl;
             iframe.classList.remove('hidden');
             link.href = bookingUrl;
             link.classList.remove('hidden');
+            renderInlineBooking();
 
             if (!document.querySelector('script[data-acuity-embed]')) {
                 const script = document.createElement('script');
@@ -820,7 +872,7 @@
         }
 
         // ---------- CMS content (content/*.json, edited through Decap CMS) ----------
-        const cmsData = { settings: null, services: [], estimator: null, gallery: [], reviews: [], about: null, hero: null, footer: null };
+        const cmsData = { settings: null, services: [], servicesEnabled: true, estimator: null, gallery: [], reviews: [], about: null, hero: null, footer: null };
         const cmsSnapshots = {};
         const AVATAR_COLORS = ['bg-sage-500', 'bg-warmbrown-600', 'bg-amber-500'];
         const ICON_TINTS = ['bg-sage-100 text-sage-500', 'bg-sage-100 text-sage-500', 'bg-sage-100 text-sage-500'];
@@ -835,6 +887,7 @@
 
         function safeUrl(value) {
             const url = String(value ?? '').trim();
+            if (cmsPreviewMode && url.startsWith(`blob:${window.location.origin}/`)) return url;
             return /^(https?:\/\/|\/|[\w.-]+\/)/i.test(url) && !/^javascript:/i.test(url) ? url : '';
         }
 
@@ -855,7 +908,9 @@
 
             const box = document.getElementById('logo-box');
             const image = safeUrl(s.logo_image);
-            try { localStorage.setItem('cachedLogoImage', image); } catch (e) {}
+            if (!cmsPreviewMode) {
+                try { localStorage.setItem('cachedLogoImage', image); } catch (e) {}
+            }
             if (image) {
                 box.className = 'w-12 h-12 rounded-2xl flex items-center justify-center overflow-hidden';
                 box.innerHTML = `<img src="${esc(image)}" alt="${esc(s.logo_text || 'Logo')}" class="w-full h-full object-contain">`;
@@ -871,6 +926,8 @@
                 document.getElementById('mobile-nav-links').innerHTML = links.map(l =>
                     `<a href="${esc(l.link)}" onclick="toggleMobileMenu()" class="block py-2 text-stone-700 font-medium">${esc(l.label)}</a>`).join('');
             }
+            updateEstimatorLinks();
+            updateServicesVisibility();
         }
 
         function applyBrandColor(hex) {
@@ -966,6 +1023,7 @@
                 <div class="flex gap-4">${legal}</div>
             </div>
         </div>`;
+            updateServicesVisibility();
         }
 
 
@@ -1001,6 +1059,10 @@
             const secondary = $('hero-secondary-btn');
             if (h.secondary_button_text) secondary.textContent = h.secondary_button_text;
             if (/^(#[\w-]+|https?:\/\/.+)$/i.test(String(h.secondary_button_link || '').trim())) secondary.href = h.secondary_button_link.trim();
+            delete secondary.dataset.estimatorLabel;
+            secondary.hidden = false;
+            updateEstimatorLinks();
+            updateServicesVisibility();
             style(secondary, 'backgroundColor', h.secondary_button_color);
             style(secondary, 'color', h.secondary_button_text_color);
 
@@ -1061,7 +1123,14 @@
             renderFooter();
         }
 
+        function updateServicesVisibility() {
+            const hidden = cmsData.servicesEnabled === false;
+            document.getElementById('services').hidden = hidden;
+            document.querySelectorAll('a[href="#services"]').forEach(link => { link.hidden = hidden; });
+        }
+
         function renderServices(items) {
+            updateServicesVisibility();
             if (!items.length) return;
             const grid = document.querySelector('#services .grid');
             grid.innerHTML = items.map(item => {
@@ -1132,6 +1201,8 @@
 
         function renderEstimator(data) {
             if (!data) return;
+            renderInlineBooking();
+            updateEstimatorLinks();
             renderEstimatorDisplay(data.display);
             const comp = data.components || data;
             const sizes = comp.sizes || [];
@@ -1314,6 +1385,7 @@
                 try {
                     const parsed = JSON.parse(result.value);
                     cmsData[names[i]] = ['services', 'gallery', 'reviews'].includes(names[i]) ? (parsed.items || []) : parsed;
+                    if (names[i] === 'services') cmsData.servicesEnabled = parsed.enabled !== false;
                     if (names[i] === 'gallery' || names[i] === 'reviews') cmsData[names[i] + 'Display'] = parsed.display || {};
                     changed.add(names[i]);
                 } catch (err) {
@@ -1332,7 +1404,7 @@
         }
 
         const cmsPreviewMode = new URLSearchParams(window.location.search).get('cmsPreview') === '1'
-            && window.parent !== window.top;
+            && window.parent !== window;
 
         function applyCmsPreviewContent(content) {
             const settings = content.settings || {};
@@ -1345,6 +1417,7 @@
             cmsData.hero = content.hero || {};
             cmsData.estimator = estimator;
             cmsData.services = Array.isArray(services) ? services : (services.items || []);
+            cmsData.servicesEnabled = services.enabled !== false;
             cmsData.gallery = Array.isArray(gallery) ? gallery : (gallery.items || []);
             cmsData.galleryDisplay = gallery.display || {};
             cmsData.reviews = Array.isArray(reviews) ? reviews : (reviews.items || []);
@@ -1367,13 +1440,24 @@
             window.addEventListener('message', event => {
                 if (event.source !== window.top || event.origin !== window.location.origin) return;
                 if (!event.data || event.data.type !== 'cms-site-preview' || !event.data.content) return;
-                applyCmsPreviewContent(event.data.content);
+                try {
+                    applyCmsPreviewContent(event.data.content);
+                    if (typeof event.data.scrollY === 'number') {
+                        window.scrollTo(0, event.data.scrollY);
+                    } else if (event.data.section) {
+                        const section = document.getElementById(event.data.section);
+                        if (section) section.scrollIntoView();
+                    }
+                } catch (error) {
+                    console.error('CMS preview could not render site content.', error);
+                    window.top.postMessage({ type: 'cms-site-preview-error', message: error.message }, window.location.origin);
+                }
             });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             if (cmsPreviewMode) {
-                window.top.postMessage({ type: 'cms-site-preview-ready' }, '*');
+                window.top.postMessage({ type: 'cms-site-preview-ready' }, window.location.origin);
                 return;
             }
             // Show the last known logo right away so the placeholder paw doesn't flash while content loads

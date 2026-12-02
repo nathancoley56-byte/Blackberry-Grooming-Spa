@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "display": {
     "card_muted_color": "#F2EBD9",
     "description_color": "#33332d",

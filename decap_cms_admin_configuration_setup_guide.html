@@ -327,7 +327,9 @@ collections:
                     <div class="w-8 h-8 rounded-full bg-sage-500 text-white font-bold flex items-center justify-center text-sm">1</div>
                     <h3 class="font-bold text-stone-800 text-sm">Create `/admin/index.html`</h3>
                     <p class="text-xs text-stone-500 leading-relaxed">
-                        Create an `admin` folder in your website root containing `index.html` to load Decap CMS via CDN. `admin/preview.js` embeds the actual `index.html` site in the CMS preview and sends the current draft content to it, so layout and styling come from the customer-facing page. The preview registers `site.css` with Decap, and the embedded site loads its own full stylesheet and scripts.
+                        Create an `admin` folder in your website root containing `index.html` to load Decap CMS via CDN. `admin/preview.js` embeds the actual `index.html` site in each editor's preview and overlays the current entry's unpublished changes on the saved content from the other sections. The preview reloads as edits are made and opens at the relevant section. The embedded site loads its own styles and scripts; previewing does not publish changes.
+                        In Pricing Calculator Rules, use "Show Price Estimator" to switch between the estimator and Acuity's inline scheduling page. Set the general public Acuity scheduling URL in Global Site Settings so customers can choose a service before selecting a time. Publishing the change makes the selected view visible to visitors.
+                        In Grooming Packages, use "Show Grooming Packages" to hide or show the packages section and its links without deleting the package details.
                     </p>
                     <div class="bg-stone-900 text-stone-200 p-3 rounded-xl text-[11px] font-mono overflow-x-auto">
                         &lt;!DOCTYPE html&gt;<br>

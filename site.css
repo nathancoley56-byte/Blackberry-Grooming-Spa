@@ -20,6 +20,17 @@ img {
     object-fit: cover;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+.inline-booking-scheduler {
+    display: block;
+    width: 100%;
+    min-height: 800px;
+    border: 0;
+}
+
 .site-container {
     width: 100%;
     max-width: 1200px;
