@@ -1,20 +1,23 @@
 {
-  "brand_name": "Blackberry Luxury Grooming",
-  "copyright_text": "© {year} {site}. All rights reserved.",
+  "bg_color": "#4B5320",
+  "text_color": "#F9F5EC",
   "heading_color": "#FFFFFF",
+  "accent_color": "#50d22d",
+  "divider_color": "#758132",
+  "logo_image": "/assets/images/uploads/blackberry-luxury-grooming-logo.jpeg",
+  "logo_icon": "fa-solid fa-paw",
+  "logo_icon_color": "#FFFFFF",
+  "logo_bg_color": "",
+  "brand_name": "Blackberry Luxury Grooming",
+  "description": "Luxury grooming providing one on one, cage free grooming in Payson, Utah. Every dog is treated with love, patience, and exceptional care. ",
+  "social_color": "#F2EBD9",
   "social_links": [
     {
       "platform": "instagram",
       "url": "https://www.instagram.com/blackberryluxurygrooming/"
     }
   ],
-  "logo_image": "/assets/images/uploads/blackberry-luxury-grooming-logo.jpeg",
   "hours_title": "Hours & Days",
-  "bg_color": "#4B5320",
-  "logo_icon": "fa-solid fa-paw",
-  "phone": "",
-  "tag_bg_color": "#4B5320",
-  "accent_color": "#50d22d",
   "hours": [
     {
       "label": "Monday - Thursday:",
@@ -32,11 +35,18 @@
       "highlight": true
     }
   ],
-  "social_color": "#F2EBD9",
-  "show_legal_links": false,
-  "text_color": "#F9F5EC",
-  "logo_icon_color": "#FFFFFF",
+  "contact_title": "Contact & Location",
+  "address": "Payson, UT",
+  "phone": "",
+  "email": "",
+  "show_tag": true,
+  "tag_icon": "fa-solid fa-kit-medical",
   "tag_text": "Urgent Matting Care Available",
+  "tag_bg_color": "#4B5320",
+  "tag_text_color": "#FFFF",
+  "tag_border_color": "#758132",
+  "copyright_text": "© {year} {site}. All rights reserved.",
+  "show_legal_links": false,
   "legal_links": [
     {
       "label": "Privacy Policy",
@@ -50,15 +60,5 @@
       "label": "Cancellation Policy",
       "link": "#"
     }
-  ],
-  "address": "Payson, UT",
-  "tag_border_color": "#758132",
-  "tag_text_color": "#FFFF",
-  "show_tag": true,
-  "contact_title": "Contact & Location",
-  "email": "",
-  "description": "Providing gentle, organic, low-stress pet grooming services for dogs of all breeds and sizes.",
-  "divider_color": "#758132",
-  "logo_bg_color": "",
-  "tag_icon": "fa-solid fa-kit-medical"
+  ]
 }
