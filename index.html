@@ -339,18 +339,6 @@
             </div>
         </div>
         </div>
-        <div id="inline-booking-section" class="site-container" hidden>
-            <div class="text-center space-y-3 mb-10">
-                <span class="text-sage-600 font-semibold text-xs tracking-wider uppercase">Online Booking</span>
-                <h2 class="site-heading text-3xl font-bold text-warmbrown-800">Book an Appointment</h2>
-                <p class="text-stone-600 text-sm max-w-xl mx-auto">Choose a service and select an available appointment time.</p>
-            </div>
-            <div id="inline-booking-notice" class="rounded-2xl bg-cream-100 p-6 text-center text-sm text-stone-700" role="status"></div>
-            <div id="inline-booking-panel" hidden>
-                <iframe id="inline-booking-scheduler" class="inline-booking-scheduler" title="Acuity online appointment scheduler" loading="lazy"></iframe>
-                <a id="inline-booking-link" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sage-700 underline" target="_blank" rel="noopener noreferrer">Open the booking page in a new tab <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-            </div>
-        </div>
     </section>
 
     <!-- SERVICES & PRICING PACKAGES -->
@@ -377,6 +365,22 @@
 
             <!-- Gallery grid (rendered from content/gallery.json) -->
             <div class="grid grid-cols-2 md:grid-cols-3 gap-1"></div>
+        </div>
+    </section>
+
+    <!-- ONLINE BOOKING (shown when the estimator is off) -->
+    <section id="inline-booking-section" class="py-20 bg-white border-y border-cream-200" hidden>
+        <div class="site-container">
+            <div class="text-center space-y-3 mb-10">
+                <span class="text-sage-600 font-semibold text-xs tracking-wider uppercase">Online Booking</span>
+                <h2 class="site-heading text-3xl font-bold text-warmbrown-800">Book an Appointment</h2>
+                <p class="text-stone-600 text-sm max-w-xl mx-auto">Choose a service and select an available appointment time.</p>
+            </div>
+            <div id="inline-booking-notice" class="rounded-2xl bg-cream-100 p-6 text-center text-sm text-stone-700" role="status"></div>
+            <div id="inline-booking-panel" hidden>
+                <iframe id="inline-booking-scheduler" class="inline-booking-scheduler" title="Acuity online appointment scheduler" loading="lazy"></iframe>
+                <a id="inline-booking-link" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sage-700 underline" target="_blank" rel="noopener noreferrer">Open the booking page in a new tab <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
         </div>
     </section>
 
@@ -763,7 +767,7 @@
         function renderInlineBooking() {
             const enabled = !cmsData.estimator || cmsData.estimator.enabled !== false;
             const section = document.getElementById('inline-booking-section');
-            const estimator = document.getElementById('estimator-content');
+            const estimator = document.getElementById('estimator');
             const panel = document.getElementById('inline-booking-panel');
             const notice = document.getElementById('inline-booking-notice');
             const iframe = document.getElementById('inline-booking-scheduler');
@@ -789,9 +793,12 @@
         function updateEstimatorLinks() {
             const enabled = !cmsData.estimator || cmsData.estimator.enabled !== false;
             document.querySelectorAll('#desktop-nav a, #mobile-nav-links a, #hero-secondary-btn').forEach(link => {
-                if (link.getAttribute('href') !== '#estimator') return;
-                if (link.dataset.estimatorLabel === undefined) link.dataset.estimatorLabel = link.textContent;
+                if (link.dataset.estimatorLabel === undefined) {
+                    if (link.getAttribute('href') !== '#estimator') return;
+                    link.dataset.estimatorLabel = link.textContent;
+                }
                 link.textContent = enabled ? link.dataset.estimatorLabel : 'Book an Appointment';
+                link.setAttribute('href', enabled ? '#estimator' : '#inline-booking-section');
             });
         }
 
@@ -872,7 +879,7 @@
         }
 
         // ---------- CMS content (content/*.json, edited through Decap CMS) ----------
-        const cmsData = { settings: null, services: [], servicesEnabled: true, estimator: null, gallery: [], reviews: [], about: null, hero: null, footer: null };
+        const cmsData = { settings: null, services: [], servicesEnabled: true, reviewsEnabled: true, estimator: null, gallery: [], reviews: [], about: null, hero: null, footer: null };
         const cmsSnapshots = {};
         const AVATAR_COLORS = ['bg-sage-500', 'bg-warmbrown-600', 'bg-amber-500'];
         const ICON_TINTS = ['bg-sage-100 text-sage-500', 'bg-sage-100 text-sage-500', 'bg-sage-100 text-sage-500'];
@@ -1127,6 +1134,9 @@
             const hidden = cmsData.servicesEnabled === false;
             document.getElementById('services').hidden = hidden;
             document.querySelectorAll('a[href="#services"]').forEach(link => { link.hidden = hidden; });
+            const reviewsHidden = cmsData.reviewsEnabled === false;
+            document.getElementById('reviews').hidden = reviewsHidden;
+            document.querySelectorAll('a[href="#reviews"]').forEach(link => { link.hidden = reviewsHidden; });
         }
 
         function renderServices(items) {
@@ -1335,6 +1345,7 @@
 
         function renderReviews(items) {
             const d = cmsData.reviewsDisplay || {};
+            updateServicesVisibility();
             renderSectionHeading('reviews', d);
             if (!items.length) return;
             const grid = document.querySelector('#reviews .grid.md\\:grid-cols-3');
@@ -1386,6 +1397,7 @@
                     const parsed = JSON.parse(result.value);
                     cmsData[names[i]] = ['services', 'gallery', 'reviews'].includes(names[i]) ? (parsed.items || []) : parsed;
                     if (names[i] === 'services') cmsData.servicesEnabled = parsed.enabled !== false;
+                    if (names[i] === 'reviews') cmsData.reviewsEnabled = parsed.enabled !== false;
                     if (names[i] === 'gallery' || names[i] === 'reviews') cmsData[names[i] + 'Display'] = parsed.display || {};
                     changed.add(names[i]);
                 } catch (err) {
@@ -1422,6 +1434,7 @@
             cmsData.galleryDisplay = gallery.display || {};
             cmsData.reviews = Array.isArray(reviews) ? reviews : (reviews.items || []);
             cmsData.reviewsDisplay = reviews.display || {};
+            cmsData.reviewsEnabled = reviews.enabled !== false;
             cmsData.about = content.about || {};
             cmsData.footer = content.footer || {};
 

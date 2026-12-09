@@ -19,7 +19,7 @@ function setup() {
     set href(value) { this.setAttribute('href', value); }
   }
   const ids = [
-    'estimator-content', 'inline-booking-section', 'inline-booking-panel',
+    'estimator', 'inline-booking-section', 'inline-booking-panel',
     'inline-booking-notice', 'inline-booking-scheduler', 'inline-booking-link', 'acuity-setup-notice'
   ];
   const elements = Object.fromEntries(ids.map(id => [id, new Element()]));
@@ -45,7 +45,7 @@ function setup() {
 test('disabled estimator shows the general Acuity scheduling page', () => {
   const { context, elements, link } = setup();
   vm.runInContext('renderInlineBooking(); updateEstimatorLinks()', context);
-  assert.equal(elements['estimator-content'].hidden, true);
+  assert.equal(elements['estimator'].hidden, true);
   assert.equal(elements['inline-booking-section'].hidden, false);
   assert.equal(elements['inline-booking-panel'].hidden, false);
   assert.equal(link.textContent, 'Book an Appointment');
@@ -59,7 +59,7 @@ test('switching modes restores links and handles unavailable booking', () => {
   cmsData.estimator.enabled = true;
   vm.runInContext('renderInlineBooking(); updateEstimatorLinks()', context);
   assert.equal(elements['inline-booking-section'].hidden, true);
-  assert.equal(elements['estimator-content'].hidden, false);
+  assert.equal(elements['estimator'].hidden, false);
   assert.equal(elements['inline-booking-scheduler'].getAttribute('src'), null);
   assert.equal(link.textContent, 'Price Estimator');
 

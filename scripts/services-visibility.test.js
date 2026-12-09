@@ -7,12 +7,14 @@ const vm = require('node:vm');
 test('services visibility follows the toggle and hides links without removing content', () => {
   const section = { hidden: false };
   const links = [{ hidden: false }, { hidden: false }, { hidden: false }];
-  const cmsData = { servicesEnabled: true };
+  const reviewsSection = { hidden: false };
+  const reviewsLinks = [{ hidden: false }, { hidden: false }];
+  const cmsData = { servicesEnabled: true, reviewsEnabled: true };
   const document = {
-    getElementById: () => section,
+    getElementById: id => (id === 'reviews' ? reviewsSection : section),
     querySelectorAll: selector => {
-      assert.equal(selector, 'a[href="#services"]');
-      return links;
+      assert.ok(['a[href="#services"]', 'a[href="#reviews"]'].includes(selector));
+      return selector === 'a[href="#reviews"]' ? reviewsLinks : links;
     }
   };
   const source = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
@@ -26,5 +28,9 @@ test('services visibility follows the toggle and hides links without removing co
     vm.runInContext('updateServicesVisibility()', context);
     assert.equal(section.hidden, hidden);
     assert.ok(links.every(link => link.hidden === hidden));
+    cmsData.reviewsEnabled = enabled;
+    vm.runInContext('updateServicesVisibility()', context);
+    assert.equal(reviewsSection.hidden, hidden);
+    assert.ok(reviewsLinks.every(link => link.hidden === hidden));
   }
 });

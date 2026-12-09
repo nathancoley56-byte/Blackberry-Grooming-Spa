@@ -353,6 +353,7 @@ collections:
         label: "Reviews"
         name: "reviews_list"
         fields:
+          - { label: "Show Customer Reviews", name: "enabled", widget: "boolean", default: true, hint: "Turn off to hide the reviews section and links to it. Your reviews will be kept." }
           - label: "Section Text & Colors"
             name: "display"
             widget: "object"
